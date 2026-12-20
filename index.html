@@ -12,8 +12,10 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
             text-align: center;
         }
 
@@ -63,6 +65,66 @@
         .btn-hd {
             background-color: #FFE135; /* Amarelo banana */
         }
+
+        .checklist-container {
+            display: none;
+            margin-top: 30px;
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 25px 35px;
+            border-radius: 12px;
+            border: 2px solid rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .checklist-container.ativo {
+            display: flex;
+        }
+
+        .checklist-titulo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #111;
+            margin: 0 0 5px 0;
+            align-self: center;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            color: #222;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .btn-baixar {
+            margin-top: 10px;
+            align-self: center;
+            background-color: #722F37; /* Vermelho vinho */
+            color: #FFF;
+            padding: 12px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, filter 0.2s;
+        }
+
+        .btn-baixar:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
     </style>
 </head>
 <body>
@@ -71,14 +133,64 @@
     <p>Deseja baixar os arquivos para desbloquear o Xbox 360?</p>
 
     <div class="botoes-container">
-        <a href="https://drive.google.com/uc?export=download&id=1QzI2YSHX09yDBHvQZsewaNlCCCFEHVmQ" class="btn btn-pendrive">
+        <button type="button" class="btn btn-pendrive" onclick="mostrarChecklist('Pendrive')">
             Para um pendrive
-        </a>
+        </button>
 
-        <a href="https://drive.google.com/uc?export=download&id=1ST88pyib3q3zS_BpOoAS2kVfdAlKuHpr" class="btn btn-hd">
+        <button type="button" class="btn btn-hd" onclick="mostrarChecklist('HD')">
             Para o HD
-        </a>
+        </button>
     </div>
+
+    <div id="checklist" class="checklist-container">
+        <p id="checklist-titulo" class="checklist-titulo">Marque as opções que você usa:</p>
+
+        <label class="checkbox-label">
+            <input type="checkbox" id="opt-dongle">
+            Uso controle com dongle
+        </label>
+
+        <label class="checkbox-label">
+            <input type="checkbox" id="opt-usb">
+            Uso algo com USB
+        </label>
+
+        <button type="button" class="btn-baixar" onclick="iniciarDownload()">
+            Baixar
+        </button>
+    </div>
+
+    <script>
+        function mostrarChecklist(destino) {
+            const checklist = document.getElementById('checklist');
+            const titulo = document.getElementById('checklist-titulo');
+            titulo.textContent = `Opções para ${destino}:`;
+            checklist.classList.add('ativo');
+        }
+
+        function iniciarDownload() {
+            const usaDongle = document.getElementById('opt-dongle').checked;
+            const usaUsb = document.getElementById('opt-usb').checked;
+
+            let url = '';
+
+            if (usaDongle && !usaUsb) {
+                // Só "Uso controle com dongle"
+                url = 'https://drive.google.com/uc?export=download&id=1-_0Ei3VQ-4Rk_t_wNou9QdMfknFanx3i';
+            } else if (!usaDongle && usaUsb) {
+                // Só "Uso algo com USB"
+                url = 'https://drive.google.com/uc?export=download&id=1XBxGLaxXO9U6SwzLYWsdYBccSFNgdFVO';
+            } else if (!usaDongle && !usaUsb) {
+                // Nenhum marcado
+                url = 'https://drive.google.com/uc?export=download&id=1pxV397YsxTYdzUSq6hAqlDxA4CAfw3lR';
+            } else {
+                // Os dois marcados
+                url = 'https://drive.google.com/uc?export=download&id=1oNmN-2AoWnj92zqmSe3yfKDOUNJtH86k';
+            }
+
+            window.location.href = url;
+        }
+    </script>
 
 </body>
 </html>
