@@ -161,7 +161,25 @@
     </div>
 
     <script>
+        let destinoSelecionado = '';
+
+        const links = {
+            Pendrive: {
+                dongle: 'https://drive.google.com/uc?export=download&id=1-_0Ei3VQ-4Rk_t_wNou9QdMfknFanx3i',
+                usb:    'https://drive.google.com/uc?export=download&id=1XBxGLaxXO9U6SwzLYWsdYBccSFNgdFVO',
+                nenhum: 'https://drive.google.com/uc?export=download&id=1pxV397YsxTYdzUSq6hAqlDxA4CAfw3lR',
+                ambos:  'https://drive.google.com/uc?export=download&id=1oNmN-2AoWnj92zqmSe3yfKDOUNJtH86k'
+            },
+            HD: {
+                dongle: 'https://drive.google.com/uc?export=download&id=1Q5uydqxxnWAxs1_XI9X292bM9Qb8ZLxk',
+                usb:    'https://drive.google.com/uc?export=download&id=10wlxDYKcmetAHHRvZznMHHJZ4s8XNEMS',
+                nenhum: 'https://drive.google.com/uc?export=download&id=1RWyfcqFkak4NyWACtX00GQV-xWipRi81',
+                ambos:  'https://drive.google.com/uc?export=download&id=16LO_9_O613G2am5Fx9AGkj19iCjb2r1e'
+            }
+        };
+
         function mostrarChecklist(destino) {
+            destinoSelecionado = destino;
             const checklist = document.getElementById('checklist');
             const titulo = document.getElementById('checklist-titulo');
             titulo.textContent = `Opções para ${destino}:`;
@@ -169,23 +187,22 @@
         }
 
         function iniciarDownload() {
+            if (!destinoSelecionado) return;
+
             const usaDongle = document.getElementById('opt-dongle').checked;
             const usaUsb = document.getElementById('opt-usb').checked;
+            const grupo = links[destinoSelecionado];
 
             let url = '';
 
             if (usaDongle && !usaUsb) {
-                // Só "Uso controle com dongle"
-                url = 'https://drive.google.com/uc?export=download&id=1-_0Ei3VQ-4Rk_t_wNou9QdMfknFanx3i';
+                url = grupo.dongle;
             } else if (!usaDongle && usaUsb) {
-                // Só "Uso algo com USB"
-                url = 'https://drive.google.com/uc?export=download&id=1XBxGLaxXO9U6SwzLYWsdYBccSFNgdFVO';
+                url = grupo.usb;
             } else if (!usaDongle && !usaUsb) {
-                // Nenhum marcado
-                url = 'https://drive.google.com/uc?export=download&id=1pxV397YsxTYdzUSq6hAqlDxA4CAfw3lR';
+                url = grupo.nenhum;
             } else {
-                // Os dois marcados
-                url = 'https://drive.google.com/uc?export=download&id=1oNmN-2AoWnj92zqmSe3yfKDOUNJtH86k';
+                url = grupo.ambos;
             }
 
             window.location.href = url;
