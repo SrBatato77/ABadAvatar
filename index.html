@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Download do ABadAvatar</title>
+    <link rel="icon" type="image/png" href="./logo.png?v=1">
+    <link rel="shortcut icon" type="image/png" href="./logo.png?v=1">
+    <title>Site oficial do Sr. Batato</title>
     <style>
         body {
             background-color: #90EE90; /* Verde claro */
@@ -182,6 +184,10 @@
             destinoSelecionado = destino;
             const checklist = document.getElementById('checklist');
             const titulo = document.getElementById('checklist-titulo');
+
+            document.getElementById('opt-dongle').checked = false;
+            document.getElementById('opt-usb').checked = false;
+
             titulo.textContent = `Opções para ${destino}:`;
             checklist.classList.add('ativo');
         }
